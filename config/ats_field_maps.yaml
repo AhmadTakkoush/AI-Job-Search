@@ -1,0 +1,52 @@
+# ATS Form Field Mappings
+# Maps resume fields to known ATS input field names/selectors
+
+greenhouse:
+  first_name: "first_name"
+  last_name: "last_name"
+  email: "email"
+  phone: "phone"
+  resume: "resume"                  # File input
+  cover_letter: "cover_letter"      # File input
+  linkedin: "job_application[answers_attributes][0][text_value]"
+  website: "job_application[answers_attributes][1][text_value]"
+
+lever:
+  name: "name"
+  email: "email"
+  phone: "phone"
+  org: "org"                        # Current company
+  resume: "resume"
+  cover_letter: "coverLetter"
+  urls[LinkedIn]: "urls[LinkedIn]"
+  urls[GitHub]: "urls[GitHub]"
+  urls[Portfolio]: "urls[Other]"
+
+workday:
+  # Workday uses dynamic selectors — handled programmatically in workday.py
+  notes: "Field labels are text-matched, not ID-matched"
+
+smartrecruiters:
+  firstName: "firstName"
+  lastName: "lastName"
+  email: "email"
+  phoneNumber: "phoneNumber"
+  resume: "resume"
+
+generic:
+  # Common field patterns to try in order
+  name:
+    - "input[name='name']"
+    - "input[name='full_name']"
+    - "input[placeholder*='name' i]"
+  email:
+    - "input[type='email']"
+    - "input[name='email']"
+  phone:
+    - "input[type='tel']"
+    - "input[name='phone']"
+    - "input[name='telephone']"
+  resume:
+    - "input[type='file'][name*='resume' i]"
+    - "input[type='file'][name*='cv' i]"
+    - "input[type='file']"

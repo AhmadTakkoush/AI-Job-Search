@@ -1,0 +1,33 @@
+# Core
+anthropic>=0.40.0
+openai>=1.30.0
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+httpx[asyncio]>=0.27.0
+
+# Browser automation
+playwright>=1.44.0
+playwright-stealth>=1.0.6
+
+# Resume / PDF generation
+weasyprint>=62.0
+jinja2>=3.1.4
+
+# Database
+sqlalchemy>=2.0.30
+
+# Scheduling
+APScheduler>=3.10.4
+
+# Retry / rate limiting
+tenacity>=8.3.0
+
+# Email notifications (Resend is the recommended backend)
+resend>=2.0.0
+
+# Optional: CAPTCHA solving
+# 2captcha-python>=1.2.0
+
+# Development / testing
+pytest>=8.2.0
+pytest-asyncio>=0.23.7

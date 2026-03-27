@@ -1,0 +1,125 @@
+# Job Board Configuration
+
+remoteok:
+  base_url: "https://remoteok.com/api"
+  rate_limit_rps: 0.5               # 1 request per 2 seconds
+  supports_remote_filter: true      # Remote-only by design
+  auth_required: false
+  ats_type: generic
+
+arbeitnow:
+  base_url: "https://www.arbeitnow.com/api/job-board-api"
+  rate_limit_rps: 0.5
+  supports_remote_filter: true
+  auth_required: false
+  visa_sponsorship_filter: false    # Set true to filter visa-friendly only
+  ats_type: generic
+
+himalayas:
+  base_url: "https://himalayas.app/jobs/api"
+  rate_limit_rps: 0.5
+  supports_remote_filter: true
+  auth_required: false
+  ats_type: generic
+
+adzuna:
+  base_url: "https://api.adzuna.com/v1/api/jobs"
+  rate_limit_rps: 1
+  supports_remote_filter: true
+  auth_required: true               # Free API key from adzuna.com/api/
+  countries:                        # Search all these markets
+    - gb
+    - us
+    - ca
+    - au
+    - de
+  ats_type: generic
+
+jsearch:
+  base_url: "https://jsearch.p.rapidapi.com/search"
+  rate_limit_rps: 0.2               # Paid API — be conservative
+  supports_remote_filter: true
+  auth_required: true               # RapidAPI key required
+  ats_type: generic
+
+greenhouse:
+  apply_url_pattern: "https://boards.greenhouse.io/{company}/jobs/{job_id}"
+  api_apply_url: "https://boards-api.greenhouse.io/v1/boards/{company}/jobs/{job_id}"
+  rate_limit_rps: 0.3
+  ats_type: greenhouse
+
+lever:
+  apply_url_pattern: "https://jobs.lever.co/{company}/{job_id}/apply"
+  rate_limit_rps: 0.3
+  ats_type: lever
+
+workday:
+  rate_limit_rps: 0.1              # Very strict — use browser automation only
+  ats_type: workday
+  notes: "Complex SPA — requires Playwright with stealth"
+
+# ── MENA Region Job Boards ────────────────────────────────────────────────────
+
+bayt:
+  base_url: "https://www.bayt.com/en/international/jobs"
+  rate_limit_rps: 0.3
+  supports_remote_filter: true
+  auth_required: false              # Browse without login; apply requires account
+  scrape_method: playwright         # JS-rendered SPA
+  region: MENA
+  countries: [ae, sa, kw, lb, eg, qa, bh, om, jo, iq]
+  notes: "Largest Arab-world job board. Use stealth + residential proxy for UAE/KSA traffic."
+  ats_type: generic
+
+naukrigulf:
+  base_url: "https://www.naukrigulf.com/jobs-in-gulf"
+  rate_limit_rps: 0.3
+  supports_remote_filter: true
+  auth_required: false
+  scrape_method: playwright
+  region: GCC
+  countries: [ae, sa, kw, qa, bh, om]
+  notes: "Gulf-focused board. Good coverage of tech roles in UAE and Saudi Arabia."
+  ats_type: generic
+
+wuzzuf:
+  base_url: "https://wuzzuf.net/api/v1/jobs/search/"
+  rate_limit_rps: 0.5
+  supports_remote_filter: true      # Use filter[remote]=1
+  auth_required: false              # Public search endpoint; no key needed
+  scrape_method: api                # Undocumented JSON API — monitor for breakage
+  region: Egypt/MENA
+  notes: "Egypt's leading job board; also lists regional remote roles."
+  ats_type: generic
+
+akhtaboot:
+  base_url: "https://www.akhtaboot.com/en/jobs"
+  rate_limit_rps: 0.3
+  supports_remote_filter: true
+  auth_required: false
+  scrape_method: playwright
+  region: Levant/MENA
+  countries: [jo, lb, ps, iq, sy]
+  notes: "Jordan/Levant-focused. Good for Arabic-speaking remote tech roles."
+  ats_type: generic
+
+tanqeeb:
+  base_url: "https://tanqeeb.com/api/search/jobs"
+  rate_limit_rps: 0.5
+  supports_remote_filter: true
+  auth_required: false              # Public API
+  scrape_method: api
+  region: MENA
+  notes: "AI-powered MENA aggregator; JSON API available without auth key."
+  ats_type: generic
+
+gulftalent:
+  base_url: "https://www.gulftalent.com/jobs"
+  rate_limit_rps: 0.2
+  supports_remote_filter: true
+  auth_required: false
+  scrape_method: playwright
+  region: GCC
+  countries: [ae, sa, kw, qa, bh, om]
+  notes: "Premium Gulf jobs; senior/specialist roles. Heavier Cloudflare protection — use residential proxy."
+  ats_type: generic

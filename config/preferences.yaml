@@ -1,0 +1,119 @@
+# Job Search Preferences — configure for your own profile
+
+target_roles:
+  - "Software Engineer"
+  - "Software Developer"
+  - "Full Stack Developer"
+  - "Full Stack Engineer"
+  - "AI Engineer"
+  - "Frontend Developer"
+  - "Frontend Engineer"
+  - "Backend Developer"
+  - "Backend Engineer"
+  - "Data Engineer"
+  - "ML Engineer"
+  - "Web Developer"
+  - "Web Engineer"
+  - "AEM Developer"
+  - "JavaScript Developer"
+  - "React Developer"
+  - "Node.js Developer"
+  - "Python Developer"
+  - "Junior Software Engineer"
+  - "Junior Developer"
+  - "Junior Frontend Developer"
+  - "Junior Backend Developer"
+  - "Junior Full Stack Developer"
+
+required_keywords:
+  - remote
+
+preferred_keywords:
+  - React
+  - Node.js
+  - Python
+  - AI
+  - TypeScript
+  - JavaScript
+  - AEM
+  - "Adobe Experience Manager"
+  - Blockchain
+  - SEO
+  - "Full Stack"
+  - LLM
+  - "Machine Learning"
+
+blacklisted_keywords:
+  # Location / work authorization
+  - "US only"
+  - "US citizens only"
+  - "must be authorized to work in the US"
+  - "must be authorized to work in the UK"
+  - "EU citizens only"
+  - "clearance required"
+  - "security clearance"
+  - "on-site only"
+  - "hybrid only"
+  - "no remote"
+  - "requires relocation"
+  # Non-software engineering disciplines to exclude
+  - "fire protection"
+  - "civil engineer"
+  - "mechanical engineer"
+  - "electrical engineer"
+  - "structural engineer"
+  - "chemical engineer"
+  - "design engineer"
+  - "manufacturing engineer"
+  - "industrial engineer"
+  - "systems engineer"           # hardware/embedded — too ambiguous; remove if too aggressive
+  - "hardware engineer"
+  - "network engineer"
+  - "telecom"
+  - "HVAC"
+  - "AutoCAD"
+  - "CAD"
+  - "PCB"
+  - "firmware"
+  - "embedded systems"
+  - "PLC"
+  - "SCADA"
+  - "robotics"
+
+blacklisted_companies: []            # Add company names to never apply to
+
+salary:
+  min_usd_annual: 55000
+  preferred_usd_annual: 80000
+
+experience_level:
+  - junior
+  - mid
+  - senior
+
+max_applications_per_run: 10        # Safety limit per automated run
+score_threshold: 65                 # Minimum AI score (0-100) to apply
+
+job_boards:
+  remoteok: true
+  arbeitnow: true
+  himalayas: true
+  remotive: true
+  jobicy: true
+  adzuna: true
+  wellfound: false                  # Set true once account session configured
+  # MENA region boards
+  wuzzuf: true                      # Egypt/MENA — unofficial API, no auth needed
+  tanqeeb: true                     # MENA aggregator — public API, no auth needed
+  bayt: false                       # Largest Arab-world board — requires Playwright + proxy
+  naukrigulf: false                 # Gulf-only (AE, SA, KW, QA) — requires Playwright
+  akhtaboot: false                  # Levant (JO, LB, PS) — requires Playwright
+  gulftalent: false                 # Premium Gulf roles — requires Playwright + proxy
+
+# Set to true to run scheduler in preview mode (no real submissions)
+dry_run_mode: false
+
+notifications:
+  on_new_matches: true
+  on_application_sent: true
+  on_error: true

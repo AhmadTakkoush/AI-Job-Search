@@ -1,0 +1,70 @@
+# ==========================================
+# MASTER RESUME DATA — EXAMPLE / TEMPLATE
+# ==========================================
+# Copy this file to data/resume_master.yaml and fill in your own details.
+# data/resume_master.yaml is gitignored to protect your personal information.
+
+contact_info:
+  name: "Your Full Name"
+  location: "City, Country | Timezone"
+  email: "your_email@example.com"
+  phone: "+1 (555) 000-0000"
+  links:
+    portfolio: "https://yourportfolio.com"
+    github: "github.com/yourusername"
+    linkedin: "linkedin.com/in/yourusername"   # optional
+  work_authorization:
+    - "Citizen / Permanent Resident of <Country>"
+    # Add sponsorship notes if applicable:
+    # - "Requires Sponsorship for UK/US/Schengen roles"
+
+professional_summary:
+  headline: >
+    Brief one-liner about your specialization (e.g., Full-Stack Engineer specializing in
+    AI-augmented development and distributed systems).
+  experience_snapshot: >
+    X years of experience across <domain1>, <domain2>, and <domain3>.
+
+technical_skills:
+  # Group your skills into logical categories
+  category_1:
+    - "Skill A"
+    - "Skill B"
+    - "Skill C"
+  category_2:
+    - "Skill D"
+    - "Skill E"
+
+experience_pool:
+  - company: "Company Name"
+    role: "Your Job Title"
+    dates: "Month Year - Month Year"   # or "Present"
+    bullets:
+      - "Achievement or responsibility using strong action verbs."
+      - "Quantify impact where possible (e.g., reduced latency by 40%)."
+      - "Highlight technologies used and cross-team collaboration."
+  - company: "Previous Company"
+    role: "Previous Title"
+    dates: "Month Year - Month Year"
+    bullets:
+      - "Another achievement or responsibility."
+      - "Another bullet point."
+
+education:
+  - school: "University Name"
+    degree: "Degree Type — Field of Study"
+    date: "Month Year"            # graduation date
+    # status: "In Progress (Year - Present)"  # use instead of date if ongoing
+  - school: "Another Institution"
+    degree: "Certificate / Diploma / Degree"
+    date: "Month Year"
+
+# Optional sections — include or remove as needed
+certifications:
+  - name: "Certification Name"
+    issuer: "Issuing Body"
+    date: "Month Year"
+
+languages:
+  - language: "English"
+    level: "Native / Fluent / Professional"
